@@ -98,15 +98,16 @@
     const pico = (i) => { desde = r.sim.dia; estado = ''; dizer('pico', 'Pico de vendas no ' + r.sim.cds[i].nome + (plano.getAttribute('aria-checked') === 'true' ? '. O planejamento já está mandando mais caminhões.' : '. Sem planejamento, ninguém reage.')); r.pico(i); };
     let vez = 0; $('#pico').addEventListener('click', () => pico([1, 3, 0, 2][vez++ % 4]));
     rots.forEach((b, i) => { b.setAttribute('title', 'Criar pico de vendas aqui'); b.addEventListener('click', () => pico(i)); });
-    const etapas = $$('.etapa'), caixa = $('#rotulos');
+    const etapas = $$('.etapa'), caixa = $('#rotulos'), estreito = matchMedia('(max-width:899px)');
     const rolar = () => {
       const h = innerHeight; let p = 0;
+      if (estreito.matches) { r.irPara(0); caixa.classList.remove('some'); return; } // no celular a maquete fica parada, acima dos controles
       etapas.forEach((e, i) => { const t = e.getBoundingClientRect().top; if (t < h) p = Math.max(p, i + Math.min(1, (h - t) / (h * .85))); });
       r.irPara(Math.min(3, p)); caixa.classList.toggle('some', p > .25);
     };
     addEventListener('scroll', rolar, { passive: true }); addEventListener('resize', rolar); rolar();
   }
-  const js = document.createElement('script'); js.src = 'js/rede.js'; js.onload = ligarRede; js.onerror = () => raiz.classList.add('sem-3d'); document.body.append(js);
+  const js = document.createElement('script'); js.src = 'js/rede.js?v=2'; js.onload = ligarRede; js.onerror = () => raiz.classList.add('sem-3d'); document.body.append(js);
 
   /* Copiar e-mail */
   $('#copiar').addEventListener('click', async (e) => {

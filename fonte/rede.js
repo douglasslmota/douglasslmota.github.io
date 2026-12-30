@@ -131,10 +131,10 @@ export function criarRede(canvas, { tema, rotulos, aoMudar }) {
   function mirar() {
     const i = Math.min(PARADAS.length - 1, Math.floor(parada)), j = Math.min(PARADAS.length - 1, i + 1), f0 = parada - i, f = f0 * f0 * (3 - 2 * f0), A = PARADAS[i], B = PARADAS[j], m = k => A[k] + (B[k] - A[k]) * f;
     const pe = W < 900, asp = W / H, perto = Math.min(1, parada);
-    let d = m('d') * (pe ? Math.max(1, 1 + (1 - asp) * (1.6 - perto)) : Math.max(1, 1.75 / asp)), a = m('a') + par[0] * .1, e = m('e') + par[1] * .05 + (pe ? .12 : 0);
+    let d = m('d') * (pe ? Math.max(.8, 1.3 / asp) : Math.max(1, 1.75 / asp)), a = m('a') + par[0] * .1, e = m('e') + par[1] * .05 + (pe ? .12 : 0);
     const t = [0, 1, 2].map(k => A.p[k] + (B.p[k] - A.p[k]) * f);
     cam.position.set(t[0] + Math.sin(a) * Math.cos(e) * d, t[1] + Math.sin(e) * d, t[2] + Math.cos(a) * Math.cos(e) * d); olho.set(...t); cam.lookAt(olho);
-    cam.aspect = asp; if (pe) cam.setViewOffset(W, H, (1 - perto) * W * .02, H * (perto * .2 - (1 - perto) * (H < 640 ? .09 : .05)), W, H); else cam.setViewOffset(W, H, -W * (.165 + perto * .035), H * .03 * (1 - perto), W, H);
+    cam.aspect = asp; if (pe) cam.clearViewOffset(); else cam.setViewOffset(W, H, -W * (.165 + perto * .035), H * .03 * (1 - perto), W, H);
     cam.updateProjectionMatrix();
   }
 
