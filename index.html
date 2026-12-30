@@ -19,7 +19,7 @@
     (function () {
       var t = null, r = document.documentElement;
       try { t = localStorage.getItem('tema'); } catch (e) {}
-      if (t !== 'claro' && t !== 'escuro') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+      if (t !== 'claro' && t !== 'escuro') t = 'claro';
       r.dataset.tema = t; r.className = 'js';
     })();
   </script>
